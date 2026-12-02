@@ -5,7 +5,7 @@ Look at the [Nuxt Content documentation](https://content.nuxt.com) to learn more
 ## Setup
 
 Make sure to install dependencies:
-
+test redeploy 
 ```bash
 # npm
 npm install
