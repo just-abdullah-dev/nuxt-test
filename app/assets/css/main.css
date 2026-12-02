@@ -1,0 +1,369 @@
+:root {
+  --paper: #f3e7d4;
+  --paper-deep: #e4d2b4;
+  --ink: #14211c;
+  --ink-soft: #3d4b43;
+  --stamp: #ff4d1c;
+  --line: rgba(20, 33, 28, 0.2);
+  --serif: "Fraunces", "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+  --rail: 4.75rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: 0;
+  transform: translateY(-120%);
+  background: var(--stamp);
+  color: var(--ink);
+  padding: 0.75rem 1rem;
+  z-index: 20;
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--paper);
+}
+
+.rail {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 0;
+  border-right: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.rail-mark {
+  margin: 0;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.rail nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.rail a {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+}
+
+.rail a:hover {
+  border-color: var(--ink);
+}
+
+.opening {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 11vh 7vw 16vh;
+  background: var(--paper);
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+}
+
+.ring {
+  position: absolute;
+  width: min(86vw, 980px);
+  aspect-ratio: 1;
+  right: -32vw;
+  top: 6vh;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    transparent 0 9deg,
+    var(--ink) 9deg 9.35deg
+  );
+  -webkit-mask: radial-gradient(circle, transparent 68%, #000 69% 71%, transparent 72%);
+  mask: radial-gradient(circle, transparent 68%, #000 69% 71%, transparent 72%);
+  animation: spin 90s linear infinite;
+  pointer-events: none;
+}
+
+.kicker,
+.section-label,
+.sound time,
+.desk-note,
+.stamp-line {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.kicker {
+  position: relative;
+  margin: 0 0 1.5rem;
+}
+
+h1 {
+  position: relative;
+  margin: 0;
+  max-width: 11ch;
+  font-weight: 560;
+  font-size: clamp(3.4rem, 9vw, 8.4rem);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+}
+
+h1 em {
+  font-style: italic;
+  font-weight: 560;
+  color: var(--stamp);
+}
+
+.lede {
+  position: relative;
+  max-width: 34rem;
+  margin: 2rem 0 0;
+  font-size: 1.2rem;
+  color: var(--ink-soft);
+}
+
+.watermark {
+  position: absolute;
+  left: -0.06em;
+  bottom: -0.18em;
+  margin: 0;
+  font-size: clamp(6rem, 22vw, 16rem);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(20, 33, 28, 0.28);
+  pointer-events: none;
+  user-select: none;
+}
+
+.soundings,
+.desk-wrap {
+  position: relative;
+  background: var(--paper);
+}
+
+.soundings {
+  padding: 8vh 7vw 6vh;
+}
+
+.section-label {
+  margin: 0 0 2rem;
+}
+
+.sound-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.sound {
+  display: grid;
+  grid-template-columns: 4.5rem 6.5rem minmax(0, 1fr);
+  gap: 1rem 1.5rem;
+  align-items: baseline;
+  margin-left: calc(var(--step) * 7vw);
+  padding: 1.6rem 0.25rem;
+  border-top: 1px solid var(--line);
+  transition: background-color 180ms ease, color 180ms ease, padding 180ms ease;
+}
+
+.sound:hover,
+.sound:focus-within {
+  background: var(--ink);
+  color: var(--paper);
+  padding-inline: 1rem;
+}
+
+.sound strong {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.sound p {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.desk-wrap {
+  padding: 4vh 0 0;
+}
+
+.desk {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 2rem;
+  margin-right: 0;
+  margin-left: 7vw;
+  padding: 4.5rem 7vw 4.5rem 3rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.desk h2 {
+  margin: 0.5rem 0 0;
+  max-width: 12ch;
+  font-size: clamp(2.6rem, 6vw, 5.2rem);
+  font-weight: 560;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+
+.desk-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.desk-button {
+  min-height: 3rem;
+  padding: 0.85rem 1.35rem;
+  border: 0;
+  background: var(--stamp);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.desk-button:hover {
+  background: #ff754f;
+}
+
+.desk-button:active {
+  transform: translateY(1px);
+}
+
+.stamp-line {
+  margin: 0;
+  max-width: 22ch;
+  color: var(--stamp);
+}
+
+:focus-visible {
+  outline: 2px solid var(--stamp);
+  outline-offset: 3px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 800px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .rail {
+    position: sticky;
+    z-index: 5;
+    height: auto;
+    flex-direction: row;
+    padding: 0.75rem 1rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .rail-mark {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .rail nav {
+    flex-direction: row;
+  }
+
+  .opening {
+    padding: 4.5rem 1.25rem 5rem;
+    clip-path: none;
+  }
+
+  .ring {
+    right: -55vw;
+    top: 18vh;
+    width: 130vw;
+  }
+
+  .sound {
+    grid-template-columns: auto 1fr;
+    margin-left: 0;
+  }
+
+  .sound p {
+    grid-column: 1 / -1;
+  }
+
+  .desk {
+    grid-template-columns: 1fr;
+    margin-left: 0;
+    padding: 3rem 1.25rem 3.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ring {
+    animation: none;
+  }
+
+  .sound,
+  .desk-button {
+    transition: none;
+  }
+}
