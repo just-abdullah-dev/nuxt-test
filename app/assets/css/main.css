@@ -45,6 +45,34 @@ body {
   transform: none;
 }
 
+.credit {
+  position: fixed;
+  top: 1.15rem;
+  right: 1.35rem;
+  z-index: 8;
+  margin: 0;
+  padding: 0.2rem 0.15rem 0.15rem 0.65rem;
+  border-left: 2px solid var(--stamp);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transform: rotate(-6deg);
+  transform-origin: right center;
+}
+
+.credit em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 560;
+  font-size: 1.15rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--stamp);
+}
+
 .shell {
   display: grid;
   grid-template-columns: var(--rail) minmax(0, 1fr);
@@ -324,6 +352,11 @@ h1 em {
 
   .rail nav {
     flex-direction: row;
+  }
+
+  .credit {
+    top: 4.35rem;
+    right: 0.85rem;
   }
 
   .opening {
