@@ -30,6 +30,7 @@ const soundings = [
         <a href="#opening">01</a>
         <a href="#soundings">02</a>
         <a href="#desk">03</a>
+        <NuxtLink to="/db">DB</NuxtLink>
       </nav>
     </aside>
 

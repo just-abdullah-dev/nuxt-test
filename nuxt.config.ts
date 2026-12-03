@@ -21,6 +21,11 @@ export default defineNuxtConfig({
       ],
     },
   },
+  nitro: {
+    externals: {
+      external: ['better-sqlite3'],
+    },
+  },
   devtools: { enabled: true },
   compatibilityDate: '2024-04-03',
 })

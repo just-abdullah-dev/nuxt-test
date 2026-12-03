@@ -15,6 +15,13 @@ COPY package.json package-lock.json ./
 RUN npm ci
 
 COPY . .
+
+# Create the SQLite file inside this image and seed two rows.
+# No hosted database and no account.
+ENV SQLITE_PATH=/app/data/hostcry.sqlite \
+    DB_CREATED_BY=dockerfile
+RUN node scripts/seed.mjs
+
 RUN npm run build
 
 
@@ -25,9 +32,13 @@ WORKDIR /app
 ENV NODE_ENV=production \
     HOST=0.0.0.0 \
     NITRO_HOST=0.0.0.0 \
-    PORT=3000
+    PORT=3000 \
+    SQLITE_PATH=/app/data/hostcry.sqlite \
+    DB_CREATED_BY=dockerfile
 
 COPY --from=builder /app/.output ./.output
+COPY --from=builder /app/node_modules/better-sqlite3 ./node_modules/better-sqlite3
+COPY --from=builder /app/data ./data
 
 RUN useradd --create-home --uid 10001 --shell /usr/sbin/nologin appuser \
     && chown -R appuser:appuser /app
