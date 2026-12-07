@@ -22,7 +22,7 @@ const soundings = [
 
 <template>
   <a class="skip" href="#opening">Skip to content</a>
-  <p class="credit">By <em>Abdullah Rahim.</em></p>
+  <p class="credit">By <em>Abdullah Rahim Awan.</em></p>
   <div class="shell">
     <aside class="rail">
       <p class="rail-mark">Salt Index</p>
