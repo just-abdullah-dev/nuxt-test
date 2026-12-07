@@ -1,49 +1,25 @@
-import { mkdirSync } from 'node:fs'
-import { dirname } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import Database from 'better-sqlite3'
+import pg from 'pg'
 
-const dbPath = process.env.SQLITE_PATH
-  || fileURLToPath(new URL('../data/hostcry.sqlite', import.meta.url))
-const createdBy = process.env.DB_CREATED_BY || 'local'
+const client = new pg.Client({ connectionString: process.env.DATABASE_URL })
+await client.connect()
 
-mkdirSync(dirname(dbPath), { recursive: true })
-
-const db = new Database(dbPath)
-db.exec(`
-  CREATE TABLE IF NOT EXISTS notes (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    author TEXT NOT NULL,
-    body TEXT NOT NULL,
-    source TEXT NOT NULL,
-    created_at TEXT NOT NULL DEFAULT (datetime('now'))
-  );
-  CREATE TABLE IF NOT EXISTS meta (
-    key TEXT PRIMARY KEY,
-    value TEXT NOT NULL
-  );
-`)
-
-const count = db.prepare('SELECT COUNT(*) AS n FROM notes').get().n
-if (count === 0) {
-  const insert = db.prepare(
-    'INSERT INTO notes (author, body, source) VALUES (?, ?, ?)',
+const count = await client.query('SELECT COUNT(*)::int AS n FROM notes')
+if (count.rows[0].n === 0) {
+  await client.query(
+    `INSERT INTO notes (author, body, source) VALUES
+      ($1, $2, 'seed'),
+      ($3, $4, 'seed')`,
+    [
+      'HostCry',
+      'PostgreSQL was created by this container. This row was seeded on first boot.',
+      'Abdullah',
+      'Add a row from the page to prove the app can write to PostgreSQL.',
+    ],
   )
-  insert.run(
-    'HostCry',
-    'This row was seeded when the database file was created.',
-    'seed',
-  )
-  insert.run(
-    'Abdullah',
-    'Add a row from the page to prove the app can write.',
-    'seed',
-  )
+  console.log('Seeded notes')
+}
+else {
+  console.log('Notes already exist, seed skipped')
 }
 
-db.prepare(
-  'INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',
-).run('created_by', createdBy)
-
-db.close()
-console.log(`Seeded ${dbPath} (${createdBy})`)
+await client.end()

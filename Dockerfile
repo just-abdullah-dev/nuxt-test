@@ -1,7 +1,8 @@
-# Nuxt — Coolify-friendly image.
-# The server's Nixpacks image is Node 22.11 with no Python, so npm ci
-# cannot install better-sqlite3. This image uses current Node 24 and
-# compiles that module during the build.
+# Nuxt + PostgreSQL in one image.
+# First boot creates the cluster. A later boot keeps /var/lib/postgresql/data
+# and applies any new files in db/migrations.
+# Mount a persistent volume on /var/lib/postgresql/data so a new deploy
+# keeps the database from the previous container.
 
 FROM node:24-bookworm-slim AS builder
 
@@ -15,13 +16,6 @@ COPY package.json package-lock.json ./
 RUN npm ci
 
 COPY . .
-
-# Create the SQLite file inside this image and seed two rows.
-# No hosted database and no account.
-ENV SQLITE_PATH=/app/data/hostcry.sqlite \
-    DB_CREATED_BY=dockerfile
-RUN node scripts/seed.mjs
-
 RUN npm run build
 
 
@@ -29,22 +23,30 @@ FROM node:24-bookworm-slim AS runtime
 
 WORKDIR /app
 
+RUN printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d \
+    && chmod +x /usr/sbin/policy-rc.d \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends postgresql util-linux \
+    && rm -rf /var/lib/apt/lists/* \
+    && rm /usr/sbin/policy-rc.d
+
 ENV NODE_ENV=production \
     HOST=0.0.0.0 \
     NITRO_HOST=0.0.0.0 \
     PORT=3000 \
-    SQLITE_PATH=/app/data/hostcry.sqlite \
-    DB_CREATED_BY=dockerfile
+    PGDATA=/var/lib/postgresql/data \
+    POSTGRES_USER=hostcry \
+    POSTGRES_PASSWORD=hostcry \
+    POSTGRES_DB=hostcry \
+    DATABASE_URL=postgresql://hostcry:hostcry@127.0.0.1:5432/hostcry
 
 COPY --from=builder /app/.output ./.output
-COPY --from=builder /app/node_modules/better-sqlite3 ./node_modules/better-sqlite3
-COPY --from=builder /app/data ./data
-
-RUN useradd --create-home --uid 10001 --shell /usr/sbin/nologin appuser \
-    && chown -R appuser:appuser /app
-
-USER appuser
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/scripts ./scripts
+COPY --from=builder /app/db ./db
+COPY docker/entrypoint.sh /entrypoint.sh
+RUN sed -i 's/\r$//' /entrypoint.sh && chmod +x /entrypoint.sh
 
 EXPOSE 3000
 
-CMD ["node", ".output/server/index.mjs"]
+CMD ["/entrypoint.sh"]

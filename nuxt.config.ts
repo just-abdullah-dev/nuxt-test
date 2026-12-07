@@ -23,7 +23,7 @@ export default defineNuxtConfig({
   },
   nitro: {
     externals: {
-      external: ['better-sqlite3'],
+      external: ['better-sqlite3', 'pg'],
     },
   },
   devtools: { enabled: true },
