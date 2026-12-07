@@ -41,13 +41,13 @@ async function save() {
 
     <main class="db-page">
       <section id="records" aria-labelledby="db-title">
-        <p class="kicker">Docker database</p>
-        <h1 id="db-title">A file made in the image.</h1>
+        <p class="kicker">PostgreSQL</p>
+        <h1 id="db-title">A database in the container.</h1>
         <p class="lede">
-          The Dockerfile creates a SQLite file and seeds two rows. No account. Add a row here to prove the running app can write.
+          The image starts PostgreSQL, creates the database on first boot, and keeps it on the next boot. New migration files are applied without wiping existing rows.
         </p>
         <p v-if="data" class="section-label">
-          Created by {{ data.createdBy }}
+          {{ data.database }} · {{ data.migrations.join(', ') }}
         </p>
         <p v-if="error" class="form-error" role="alert">The database did not open.</p>
 
