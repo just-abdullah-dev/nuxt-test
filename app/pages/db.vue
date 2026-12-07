@@ -29,7 +29,7 @@ async function save() {
 
 <template>
   <a class="skip" href="#records">Skip to records</a>
-  <p class="credit">By <em>Abdullah.</em></p>
+  <p class="credit">By <em>Abdullah Rahim Awan of Dheri Ghora Hussaini.</em></p>
   <div class="shell">
     <aside class="rail">
       <p class="rail-mark">Salt Index</p>
